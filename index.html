@@ -21,7 +21,7 @@ nav button{flex:1;padding:16px 8px;border:0;background:none;color:var(--mut);fon
 th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--bd)}th{background:var(--navy);color:#fff;position:sticky;top:0}td:nth-child(2),th:nth-child(2),td.t,th.t{text-align:left}
 tfoot td{font-weight:700;background:var(--bg)}.hide{display:none}
 
-.fab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:30px;box-shadow:0 3px 10px #0004}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:5;width:58px;height:58px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:30px;box-shadow:0 3px 10px #0004;border:3px solid var(--card)}
 .sheet{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:9}.sheet.hide{display:none}.sheet form,.sheet .box{background:var(--card);width:100%;max-width:520px;margin:auto;border-radius:16px 16px 0 0;padding:16px;display:grid;gap:8px}
 label{font-size:12px;color:var(--mut)}input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
 .btns{display:flex;gap:8px}.btns button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}.btns .go{background:var(--pri);color:#fff;border-color:var(--pri)}
@@ -84,12 +84,12 @@ $('spk').textContent=sp>0?'Utang '+f(a-by)+' karung':sp<0?'Lebih bayar '+f(by-a)
 $('gm').textContent=f(gm);$('gp').textContent=f(gp);$('gs').textContent=f(gm-gp);$('sg').textContent=f(gm-gp);
 const sv=k=>pg[k]?pg[k][0]-pg[k][1]:0;let ln=0;Object.keys(pg).forEach(k=>{if(k!='Putro Neng'&&k!='Buloh')ln+=sv(k)});
 $('pgl').innerHTML=[['1. Putro Neng',sv('Putro Neng')],['2. Buloh',sv('Buloh')],['3. Lainnya',ln]].map(([l,v])=>`<div class="pl"><span>${l}</span><b>${f(v)} karung</b></div>`).join('')
-let r=0,h='<table><thead><tr><th>Tanggal</th><th class="t">Jenis</th><th class="t">Panglong</th><th>Karung</th><th>Rp</th><th>Sisa</th><th></th></tr></thead><tbody>';
-sorted(['titip','ambil','bayar']).forEach(({x,i})=>{if(x.k=='titip')r+=x.n;if(x.k=='ambil')r-=x.n;h+=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc(x.p||'')}</td><td>${f(x.n)}</td><td>${x.rp?f(x.rp):''}</td><td>${f(r)}</td><td>${x.k=='bayar'&&x.rp>0?`<button class="iv" data-i="${i}">🧾</button>`:''}<button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`});
-$('t1').innerHTML=h+'</tbody></table>';
-r=0;h='<table><thead><tr><th>Tanggal</th><th class="t">Jenis</th><th class="t">Kandang/Ket.</th><th>Jumlah</th><th>Sisa</th><th></th></tr></thead><tbody>';
-sorted(['masuk','pakai']).forEach(({x,i})=>{r+=x.k=='masuk'?x.n:-x.n;h+=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc([x.kd,x.t].filter(Boolean).join(' · '))}</td><td>${f(x.n)}</td><td>${f(r)}</td><td><button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`});
-$('t2').innerHTML=h+'</tbody></table>';
+let r=0,h='',hd='<table><thead><tr><th>Tanggal</th><th class="t">Jenis</th><th class="t">Panglong</th><th>Karung</th><th>Rp</th><th>Sisa</th><th></th></tr></thead><tbody>';
+sorted(['titip','ambil','bayar']).forEach(({x,i})=>{if(x.k=='titip')r+=x.n;if(x.k=='ambil')r-=x.n;h=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc(x.p||'')}</td><td>${f(x.n)}</td><td>${x.rp?f(x.rp):''}</td><td>${f(r)}</td><td>${x.k=='bayar'&&x.rp>0?`<button class="iv" data-i="${i}">🧾</button>`:''}<button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`+h});
+$('t1').innerHTML=hd+h+'</tbody></table>';
+r=0;h='';hd='<table><thead><tr><th>Tanggal</th><th class="t">Jenis</th><th class="t">Kandang/Ket.</th><th>Jumlah</th><th>Sisa</th><th></th></tr></thead><tbody>';
+sorted(['masuk','pakai']).forEach(({x,i})=>{r+=x.k=='masuk'?x.n:-x.n;h=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc([x.kd,x.t].filter(Boolean).join(' · '))}</td><td>${f(x.n)}</td><td>${f(r)}</td><td><button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`+h});
+$('t2').innerHTML=hd+h+'</tbody></table>';
 document.querySelectorAll('.x').forEach(b=>b.onclick=()=>{if(b.dataset.a){const it=JSON.stringify(D.e[+b.dataset.i]);commit(d=>{const i=d.e.findIndex(x=>JSON.stringify(x)==it);if(i>-1)d.e.splice(i,1)})}else{b.dataset.a=1;b.textContent='Hapus?'}})}
 function msg(s){let m=$('msg');if(!m){m=document.createElement('div');m.id='msg';document.body.appendChild(m)}m.textContent=s;setTimeout(()=>m.remove(),3500)}
 const OW=location.hostname.split('.')[0],RP=location.pathname.split('/')[1]||'',API=`https://api.github.com/repos/${OW}/${RP}/contents/data.json`;
