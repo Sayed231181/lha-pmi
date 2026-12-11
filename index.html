@@ -28,7 +28,7 @@ label{font-size:12px;color:var(--mut)}input,select{width:100%;padding:10px;borde
 .x{border:0;background:none;color:var(--bad);font-size:15px}#msg{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top,0px));background:var(--navy);color:var(--bg);padding:10px;border-radius:10px;z-index:10;text-align:center}
 .pl{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd)}.pl:last-child{border:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .v{font-size:30px}
-.ed{border:0;background:none;font-size:15px}.iv{border:0;background:none;font-size:16px}.seg button{font:inherit}
+.ed{border:0;background:none;font-size:15px}.ph{border:0;background:none;font-size:16px}.iv{border:0;background:none;font-size:16px}.seg button{font:inherit}
 .paper{background:#fff;color:#111;border-radius:12px;padding:20px;max-width:520px;width:100%;margin:12px auto}
 .paper table{width:100%;border-collapse:collapse;white-space:normal}.paper th{background:#eee;color:#111;position:static}.paper td,.paper th{border:1px solid #bbb;padding:7px;text-align:left}.paper td:last-child,.paper th:last-child{text-align:right}
 .ctl{display:grid;gap:8px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #bbb}.ctl input{background:#fff;color:#111;border:1px solid #bbb}
@@ -63,12 +63,14 @@ label{font-size:12px;color:var(--mut)}input,select{width:100%;padding:10px;borde
 <div id="gp2" class="hide"><label>Kandang</label><select id="fkd"><option>KDG PMI 1</option><option>KDG PMI 2</option></select></div>
 <label id="fl">Jumlah</label><input type="number" id="fn" min="0" step="any" inputmode="decimal" required>
 <div id="fh" style="color:var(--mut);font-size:13px"></div>
+<div id="gfo" class="hide"><label>Foto bukti bayar (pilihan)</label><input type="file" id="fo" accept="image/*"><div id="fof" style="font-size:12px;color:var(--mut)"></div></div>
 <div class="btns"><button type="button" id="fc">Batal</button><button class="go">Simpan</button></div>
 </form></div>
 <div id="st" class="sheet hide"><div class="box"><label>Token GitHub (agar bisa menyimpan data)</label><input id="tk" type="password" autocomplete="off"><div style="font-size:12px;color:var(--mut)">Disimpan hanya di HP ini. Wajib diisi sekali di tiap HP yang dipakai untuk input.</div><div class="btns"><button id="sc">Tutup</button><button class="go" id="ss">Simpan</button></div></div></div>
 <div id="ur" class="sheet hide"><div class="box"><label>Atur ulang jumlah karung kosong</label>
 <label>Putro Neng</label><input id="u1" type="number" step="any" inputmode="decimal"><label>Buloh</label><input id="u2" type="number" step="any" inputmode="decimal"><label>Lainnya</label><input id="u3" type="number" step="any" inputmode="decimal">
 <label>Hitung pembayaran mulai tanggal</label><input id="u4" type="date"><div class="btns"><button type="button" id="uc">Batal</button><button type="button" class="go" id="us">Simpan</button></div></div></div>
+<div id="pho" class="sheet hide" style="align-items:center"><div class="box"><img id="phi" alt="Bukti bayar" style="width:100%;max-height:70vh;object-fit:contain;border-radius:10px"><div class="btns"><button type="button" id="phc">Tutup</button></div></div></div>
 <div id="pu" class="sheet hide"><div class="box"><label>Pemakaian awal dari data Excel</label><div id="phint" style="font-size:13px;color:var(--mut)"></div>
 <label>Kandang PMI 1 (karung)</label><input id="q1" type="number" step="any" inputmode="decimal"><label>Kandang PMI 2 (karung)</label><input id="q2" type="number" step="any" inputmode="decimal">
 <div class="btns"><button type="button" id="pc">Batal</button><button type="button" class="go" id="ps">Simpan</button></div></div></div>
@@ -107,7 +109,7 @@ $('gm').textContent=f(gm+AS);$('gs').textContent=f(gm+AS-gp);$('gnote').textCont
 $('lb').innerHTML=lb?`<div class="l">Pembayaran terakhir</div><div class="v">Rp ${f(lb.rp)}</div><div class="s">${dt(lb.d)} · ${f(lb.n)} karung</div><div class="s" style="color:var(--pri)">Ketuk untuk invoice</div>`:'<div class="l">Pembayaran terakhir</div><div class="v">-</div>';
 $('bb').innerHTML=`<div class="l">${bb>0?'Kurang bayar':bb<0?'Lebih bayar':'Lunas'}</div><div class="v ${bb>0?'bad':'ok'}">${f(Math.abs(bb))} karung</div><div class="s">Rp ${f(Math.abs(bb)*H)}</div>`
 let r=0,h='',hd='<table><thead><tr><th>Tanggal</th><th class="t">Jenis</th><th class="t">Panglong</th><th>Karung</th><th>Rp</th><th>Sisa</th><th></th></tr></thead><tbody>';
-sorted(['titip','ambil','bayar']).forEach(({x,i})=>{if(x.k=='titip')r+=x.n;if(x.k=='ambil')r-=x.n;h=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc(x.p||'')}</td><td>${f(x.n)}</td><td>${x.rp?f(x.rp):''}</td><td>${f(r)}</td><td>${x.k=='bayar'&&x.rp>0?`<button class="iv" data-i="${i}">🧾</button>`:''}<button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`+h});
+sorted(['titip','ambil','bayar']).forEach(({x,i})=>{if(x.k=='titip')r+=x.n;if(x.k=='ambil')r-=x.n;h=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc(x.p||'')}</td><td>${f(x.n)}</td><td>${x.rp?f(x.rp):''}</td><td>${f(r)}</td><td>${x.k=='bayar'&&x.rp>0?`<button class="iv" data-i="${i}">🧾</button>`:''}${x.foto?`<button class="ph" data-i="${i}">📷</button>`:''}<button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`+h});
 $('t1').innerHTML=hd+h+'</tbody></table>';
 r=0;h='';hd='<table><thead><tr><th>Tanggal</th><th class="t">Jenis</th><th class="t">Kandang/Ket.</th><th>Jumlah</th><th>Sisa</th><th></th></tr></thead><tbody>';
 sorted(['masuk','pakai']).forEach(({x,i})=>{r+=x.k=='masuk'?x.n:-x.n;h=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc([x.kd,x.t].filter(Boolean).join(' · '))}</td><td>${f(x.n)}</td><td>${f(r)}</td><td><button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`+h});
@@ -123,16 +125,22 @@ async function commit(fn){if(!tok())return msg('Isi token GitHub dulu (tombol �
 try{msg('Menyimpan…');for(let t=0;t<2;t++){const d=await load();fn(d);const r=await fetch(API,{method:'PUT',headers:hd(),body:JSON.stringify({message:'update data',content:enc(JSON.stringify(d)),sha})});
 if(r.ok){D=d;render();return msg('Tersimpan')}if(r.status!=409&&r.status!=422)throw new Error('kode '+r.status)}throw new Error('konflik, coba lagi')}catch(e){msg('Gagal menyimpan: '+e.message)}}
 function pgOpts(){const n=[...new Set(['Putro Neng','Buloh',...D.e.map(x=>x.p).filter(Boolean)])];$('fp').innerHTML=n.map(v=>`<option>${esc(v)}</option>`).join('')+'<option value="__new">Lainnya…</option>'}
-function fk(){const k=$('fk').value;$('gp1').classList.toggle('hide',!['titip','ambil'].includes(k));$('gp2').classList.toggle('hide',k!='pakai');$('fl').textContent=k=='bayar'?'Jumlah bayar (Rp)':'Jumlah (karung)';fh()}
+function fk(){const k=$('fk').value;$('gp1').classList.toggle('hide',!['titip','ambil'].includes(k));$('gp2').classList.toggle('hide',k!='pakai');$('gfo').classList.toggle('hide',k!='bayar');$('fl').textContent=k=='bayar'?'Jumlah bayar (Rp)':'Jumlah (karung)';fh()}
 function fh(){$('fh').textContent=$('fk').value=='bayar'&&$('fn').value?'= '+f($('fn').value/H)+' karung (masuk otomatis)':''}
 $('fk').onchange=fk;$('fn').oninput=fh;$('fp').onchange=()=>$('fpn').classList.toggle('hide',$('fp').value!='__new');
 $('fab').onclick=()=>{pgOpts();$('fd').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('fn').value='';fk();$('fm').classList.remove('hide')};
 $('fc').onclick=()=>$('fm').classList.add('hide');
-$('f').onsubmit=e=>{e.preventDefault();const ed=EDIT,old=ed?JSON.parse(ed):null;const k=$('fk').value,v=+$('fn').value;if(!(v>0))return;const x={k,d:$('fd').value};if(old){if(old.t)x.t=old.t;if(old.iv&&k=='bayar')x.iv=old.iv}
+$('f').onsubmit=async e=>{e.preventDefault();const ed=EDIT,old=ed?JSON.parse(ed):null;const k=$('fk').value,v=+$('fn').value;if(!(v>0))return;const x={k,d:$('fd').value};if(old){if(old.t)x.t=old.t;if(old.iv&&k=='bayar')x.iv=old.iv;if(old.foto&&k=='bayar')x.foto=old.foto}
 const sg=$('gmi').classList.contains('on')?-1:1;if(k=='bayar'){x.rp=sg*v;x.n=sg*v/H}else x.n=sg*v;
 if(k=='titip'||k=='ambil'){x.p=$('fp').value=='__new'?$('fpn').value.trim():$('fp').value;if(!x.p)return msg('Isi nama panglong')}
 if(k=='pakai')x.kd=$('fkd').value;
+const fl=k=='bayar'?$('fo').files[0]:null;
+if(fl){if(!tok())return msg('Isi token GitHub dulu (tombol ⚙)');try{msg('Mengunggah foto…');x.foto=await upFoto(fl)}catch(er){return msg('Gagal unggah foto: '+er.message)}}
 $('fm').classList.add('hide');commit(d=>{const i=ed?d.e.findIndex(y=>JSON.stringify(y)==ed):-1;if(i>-1)d.e[i]=x;else d.e.push(x)}).then(()=>{if(!ed&&k=='bayar'&&x.rp>0&&D.e.some(y=>JSON.stringify(y)==JSON.stringify(x)))openInv(x)})};
+const APIB=`https://api.github.com/repos/${OW}/${RP}/contents/`;
+function toB64(fl){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(fl);im.onload=()=>{const m=1280,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{const fr=new FileReader();fr.onload=()=>ok(fr.result.split(',')[1]);fr.onerror=no;fr.readAsDataURL(b)},'image/jpeg',.72);URL.revokeObjectURL(u)};im.onerror=()=>no(new Error('file bukan gambar'));im.src=u})}
+async function upFoto(fl){const p='foto/bayar-'+Date.now()+'.jpg',c=await toB64(fl),r=await fetch(APIB+p,{method:'PUT',headers:hd(),body:JSON.stringify({message:'foto bukti bayar',content:c})});if(!r.ok)throw new Error('kode '+r.status);return p}
+async function showFoto(p){$('phi').src='';$('pho').classList.remove('hide');try{if(tok()){const r=await fetch(APIB+p,{headers:{...hd(),Accept:'application/vnd.github.raw+json'}});if(r.ok){$('phi').src=URL.createObjectURL(await r.blob());return}}}catch(e){}$('phi').src=p+'?'+Date.now()}
 function tab(i){$('beranda').classList.toggle('hide',i);$('data').classList.toggle('hide',!i);$('n1').classList.toggle('on',!i);$('n2').classList.toggle('on',!!i)}
 function sub(i){$('t1').classList.toggle('hide',i);$('t2').classList.toggle('hide',!i);$('b1').classList.toggle('on',!i);$('b2').classList.toggle('on',!!i)}
 $('n1').onclick=()=>tab(0);$('n2').onclick=()=>tab(1);$('b1').onclick=()=>sub(0);$('b2').onclick=()=>sub(1);
@@ -143,7 +151,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 const SB=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
 function tb(n){n=Math.floor(Math.abs(n));if(n<12)return SB[n];if(n<20)return tb(n-10)+' belas';if(n<100)return tb(Math.floor(n/10))+' puluh'+(n%10?' '+tb(n%10):'');if(n<200)return 'seratus'+(n%100?' '+tb(n-100):'');if(n<1e3)return tb(Math.floor(n/100))+' ratus'+(n%100?' '+tb(n%100):'');if(n<2e3)return 'seribu'+(n%1e3?' '+tb(n-1e3):'');if(n<1e6)return tb(Math.floor(n/1e3))+' ribu'+(n%1e3?' '+tb(n%1e3):'');if(n<1e9)return tb(Math.floor(n/1e6))+' juta'+(n%1e6?' '+tb(n%1e6):'');return tb(Math.floor(n/1e9))+' miliar'+(n%1e9?' '+tb(n%1e9):'')}
 let EDIT=null,CX=null,INVTXT='',LB=null,KV=[0,0,0],LG=0;
-function editEntry(x){EDIT=JSON.stringify(x);pgOpts();$('fk').value=x.k;fk();
+function editEntry(x){EDIT=JSON.stringify(x);$('fo').value='';$('fof').textContent=x.foto?'Sudah ada foto. Pilih foto baru untuk mengganti.':'';pgOpts();$('fk').value=x.k;fk();
 $('fd').value=x.d||new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 (x.n<0?$('gmi'):$('gpl')).click();$('fn').value=Math.abs(x.k=='bayar'?x.rp:x.n);
 if(x.p)$('fp').value=x.p;
@@ -161,17 +169,18 @@ $('mk').oninput=$('mj').oninput=$('itd').oninput=drawInv;$('ic').onclick=()=>$('
 $('is').onclick=()=>{const o=JSON.stringify(CX),nx={...CX,iv:{mk:$('mk').value.trim(),mj:+$('mj').value||0,td:$('itd').value}};commit(d=>{const i=d.e.findIndex(y=>JSON.stringify(y)==o);if(i>-1)d.e[i]=nx}).then(()=>{CX=nx})};
 $('iw').onclick=async()=>{try{if(window.html2canvas&&navigator.canShare){const c=await html2canvas($('ib'),{backgroundColor:'#fff',scale:2}),b=await new Promise(r=>c.toBlob(r,'image/png')),fl=new File([b],'invoice-lha.png',{type:'image/png'});if(navigator.canShare({files:[fl]})){await navigator.share({files:[fl],text:'Invoice LHA'});return}}}catch(e){if(e.name=='AbortError')return}
 window.open('https://wa.me/?text='+encodeURIComponent(INVTXT),'_blank')};
-document.addEventListener('click',e=>{const b=e.target.closest('.iv'),c=e.target.closest('.ed');if(b)openInv(D.e[+b.dataset.i]);if(c)editEntry(D.e[+c.dataset.i])});
+document.addEventListener('click',e=>{const b=e.target.closest('.iv'),c=e.target.closest('.ed'),pf=e.target.closest('.ph');if(pf)showFoto(D.e[+pf.dataset.i].foto);if(b)openInv(D.e[+b.dataset.i]);if(c)editEntry(D.e[+c.dataset.i])});
 $('lb').onclick=()=>{if(LB)openInv(LB)};$('ig').onclick=()=>{$('inv').classList.add('hide');tab(1);sub(0)};
 $('ar').onclick=()=>{$('u1').value=KV[0];$('u2').value=KV[1];$('u3').value=KV[2];$('u4').value=D.rst||'2026-12-09';$('ur').classList.remove('hide')};
 $('pa').onclick=()=>{$('q1').value=D.pb?D.pb.k1:750;$('q2').value=D.pb?D.pb.k2:1630;$('phint').textContent='Total pakai di data Excel: '+f(LG)+' karung. Isi pemakaian awal tiap kandang; pemakaian baru bertambah otomatis.';$('pu').classList.remove('hide')};
+$('phc').onclick=()=>$('pho').classList.add('hide');
 $('pc').onclick=()=>$('pu').classList.add('hide');
 $('ps').onclick=()=>{const a=+$('q1').value||0,b=+$('q2').value||0;$('pu').classList.add('hide');commit(d=>{d.pb={k1:a,k2:b}})};
 $('uc').onclick=()=>$('ur').classList.add('hide');
 $('us').onclick=()=>{const t=[+$('u1').value||0,+$('u2').value||0,+$('u3').value||0],r=$('u4').value||'2026-12-09';$('ur').classList.add('hide');
 commit(d=>{const g=PGOF(d.e);d.off={'Putro Neng':t[0]-RV(g,'Putro Neng'),'Buloh':t[1]-RV(g,'Buloh'),'Lainnya':t[2]-RO(g)};d.rst=r})};
 $('gpl').onclick=()=>{$('gpl').classList.add('on');$('gmi').classList.remove('on')};$('gmi').onclick=()=>{$('gmi').classList.add('on');$('gpl').classList.remove('on')};
-$('fab').addEventListener('click',()=>{EDIT=null;$('gpl').click()});
+$('fab').addEventListener('click',()=>{EDIT=null;$('fo').value='';$('fof').textContent='';$('gpl').click()});
 render();refresh();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
