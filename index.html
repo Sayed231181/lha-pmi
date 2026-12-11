@@ -39,9 +39,9 @@ label{font-size:12px;color:var(--mut)}input,select{width:100%;padding:10px;borde
 <main>
 <section id="beranda">
 <div class="card hi"><div class="l">Total LHA</div><div class="v" id="tot">-</div><div class="s">karung dititip di panglong · dibayar <b id="byr"></b> karung</div></div>
-<div class="card hi"><div class="l">Sisa LHA</div><div class="two"><div><div class="v" id="sisa">-</div><div class="s">karung di panglong (belum diambil)</div></div><div><div class="v" id="sg">-</div><div class="s">karung di gudang kandang</div></div></div><div class="s" style="margin-top:6px">Sudah diambil dari panglong: <b id="amb"></b> karung</div></div>
-<h2 style="display:flex;justify-content:space-between;align-items:center"><span>JUMLAH KARUNG KOSONG</span><button id="ar" class="lnk">Atur ulang</button></h2><div class="card" id="pgl"></div>
+<div class="card hi"><div class="l">Sisa LHA</div><div class="v" id="sisa">-</div><div class="s">karung kosong di panglong · senilai <b id="sisarp"></b></div><div class="s" style="margin-top:4px">Bertambah saat penitipan karung, berkurang saat panglong ambil.</div></div>
 <div class="row2"><div class="card" id="lb" style="cursor:pointer"></div><div class="card" id="bb"></div></div>
+<h2 style="display:flex;justify-content:space-between;align-items:center"><span>JUMLAH KARUNG KOSONG</span><button id="ar" class="lnk">Atur ulang</button></h2><div class="card" id="pgl"></div>
 <h2>Gudang kandang</h2>
 <div class="row"><div class="card"><div class="l">Masuk</div><div class="v" id="gm"></div></div><div class="card"><div class="l">Dipakai</div><div class="v" id="gp"></div></div><div class="card"><div class="l">Sisa</div><div class="v" id="gs"></div></div></div>
 <div style="color:var(--mut);font-size:12px;margin-top:6px">Harga Rp 5.000 per karung. Data awal dari Rekap_Lha.xlsx.</div>
@@ -84,10 +84,10 @@ function render(){
 let t=0,a=0,by=0,gm=0,gp=0,pg={};
 D.e.forEach(x=>{const n=+x.n||0;if(x.k=='titip'){t+=n;(pg[x.p]=pg[x.p]||[0,0])[0]+=n}else if(x.k=='ambil'){a+=n;(pg[x.p]=pg[x.p]||[0,0])[1]+=n}else if(x.k=='bayar')by+=n;else if(x.k=='masuk')gm+=n;else gp+=n});
 const sp=(a-by)*H;
-$('tot').textContent=f(t);$('byr').textContent=f(by);$('amb').textContent=f(a);$('sisa').textContent=f(t-a);
-$('gm').textContent=f(gm);$('gp').textContent=f(gp);$('gs').textContent=f(gm-gp);$('sg').textContent=f(gm-gp);
+$('tot').textContent=f(t);$('byr').textContent=f(by);
+$('gm').textContent=f(gm);$('gp').textContent=f(gp);$('gs').textContent=f(gm-gp);
 const g=PGOF(D.e),off=D.off||{'Putro Neng':-604,'Buloh':403},rst=D.rst||'2026-12-09';
-const V=[RV(g,'Putro Neng')+(off['Putro Neng']||0),RV(g,'Buloh')+(off['Buloh']||0),RO(g)+(off.Lainnya||0)];KV=V;
+const V=[RV(g,'Putro Neng')+(off['Putro Neng']||0),RV(g,'Buloh')+(off['Buloh']||0),RO(g)+(off.Lainnya||0)];KV=V;$('sisa').textContent=f(V[0]+V[1]+V[2]);$('sisarp').textContent='Rp '+f((V[0]+V[1]+V[2])*H);
 $('pgl').innerHTML=[['1. Putro Neng',V[0]],['2. Buloh',V[1]],['3. Lainnya',V[2]]].map(([l,v])=>`<div class="pl"><span>${l}</span><b>${f(v)} karung</b></div>`).join('');
 const bays=D.e.filter(x=>x.k=='bayar'&&x.rp>0).sort((a,b)=>(a.d||'').localeCompare(b.d||'')),lb=bays[bays.length-1];LB=lb||null;
 const paid=D.e.filter(x=>x.k=='bayar'&&(x.d||'')>=rst).reduce((a,x)=>a+x.n,0),bb=V[0]+V[1]+V[2]-paid;
