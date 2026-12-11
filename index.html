@@ -46,9 +46,8 @@ label{font-size:12px;color:var(--mut)}input,select{width:100%;padding:10px;borde
 <div style="color:var(--mut);font-size:12px;margin-top:6px">Harga Rp 5.000 per karung. Data awal dari Rekap_Lha.xlsx.</div>
 </section>
 <section id="data" class="hide">
-<div class="seg"><button id="b1" class="on">Panglong</button><button id="b2">Gudang</button><button id="b3">Karung kosong</button></div>
-<div class="tw" id="t1" data-dyn></div><div class="tw hide" id="t2" data-dyn></div><div class="card hide" id="t3"><label>Putro Neng (karung kosong)</label><input id="k1" type="number" step="any" inputmode="decimal"><label>Buloh (karung kosong)</label><input id="k2" type="number" step="any" inputmode="decimal"><label>Lainnya (karung kosong)</label><input id="k3" type="number" step="any" inputmode="decimal"><div class="btns" style="margin-top:10px"><button class="go" id="ks" type="button">Simpan</button></div></div>
-</section>
+<div class="seg"><button id="b1" class="on">Panglong</button><button id="b2">Gudang</button></div>
+<div class="tw" id="t1" data-dyn></div><div class="tw hide" id="t2" data-dyn></div></section>
 </main>
 <button class="fab" id="fab" aria-label="Tambah">+</button>
 <div id="fm" class="sheet hide"><form id="f">
@@ -83,8 +82,8 @@ $('tot').textContent=f(t);$('byr').textContent=f(by);$('amb').textContent=f(a);$
 $('sp').textContent='Rp '+f(Math.abs(sp));$('sp').className='v '+(sp>0?'bad':'ok');
 $('spk').textContent=sp>0?'Utang '+f(a-by)+' karung':sp<0?'Lebih bayar '+f(by-a)+' karung (Rp '+f(-sp)+')':'LUNAS';
 $('gm').textContent=f(gm);$('gp').textContent=f(gp);$('gs').textContent=f(gm-gp);$('sg').textContent=f(gm-gp);
-const K=D.kosong||{};$('pgl').innerHTML=[['pn','1. Putro Neng'],['bl','2. Buloh'],['ln','3. Lainnya']].map(([k,l])=>`<div class="pl"><span>${l}</span><b>${f(+K[k]||0)} karung</b></div>`).join('');
-if(!$('t3').contains(document.activeElement)){$('k1').value=K.pn||'';$('k2').value=K.bl||'';$('k3').value=K.ln||''}
+const sv=k=>pg[k]?pg[k][0]-pg[k][1]:0;let ln=0;Object.keys(pg).forEach(k=>{if(k!='Putro Neng'&&k!='Buloh')ln+=sv(k)});
+$('pgl').innerHTML=[['1. Putro Neng',sv('Putro Neng')],['2. Buloh',sv('Buloh')],['3. Lainnya',ln]].map(([l,v])=>`<div class="pl"><span>${l}</span><b>${f(v)} karung</b></div>`).join('')
 let r=0,h='<table><thead><tr><th>Tanggal</th><th class="t">Jenis</th><th class="t">Panglong</th><th>Karung</th><th>Rp</th><th>Sisa</th><th></th></tr></thead><tbody>';
 sorted(['titip','ambil','bayar']).forEach(({x,i})=>{if(x.k=='titip')r+=x.n;if(x.k=='ambil')r-=x.n;h+=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc(x.p||'')}</td><td>${f(x.n)}</td><td>${x.rp?f(x.rp):''}</td><td>${f(r)}</td><td>${x.k=='bayar'&&x.rp>0?`<button class="iv" data-i="${i}">🧾</button>`:''}<button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`});
 $('t1').innerHTML=h+'</tbody></table>';
@@ -113,8 +112,8 @@ if(k=='titip'||k=='ambil'){x.p=$('fp').value=='__new'?$('fpn').value.trim():$('f
 if(k=='pakai')x.kd=$('fkd').value;
 $('fm').classList.add('hide');commit(d=>{const i=ed?d.e.findIndex(y=>JSON.stringify(y)==ed):-1;if(i>-1)d.e[i]=x;else d.e.push(x)}).then(()=>{if(!ed&&k=='bayar'&&x.rp>0&&D.e.some(y=>JSON.stringify(y)==JSON.stringify(x)))openInv(x)})};
 function tab(i){$('beranda').classList.toggle('hide',i);$('data').classList.toggle('hide',!i);$('n1').classList.toggle('on',!i);$('n2').classList.toggle('on',!!i)}
-function sub(i){[1,2,3].forEach(n=>{$('t'+n).classList.toggle('hide',n!=i+1);$('b'+n).classList.toggle('on',n==i+1)})}
-$('n1').onclick=()=>tab(0);$('n2').onclick=()=>tab(1);$('b1').onclick=()=>sub(0);$('b2').onclick=()=>sub(1);$('b3').onclick=()=>sub(2);$('ks').onclick=()=>commit(d=>{d.kosong={pn:+$('k1').value||0,bl:+$('k2').value||0,ln:+$('k3').value||0}});
+function sub(i){$('t1').classList.toggle('hide',i);$('t2').classList.toggle('hide',!i);$('b1').classList.toggle('on',!i);$('b2').classList.toggle('on',!!i)}
+$('n1').onclick=()=>tab(0);$('n2').onclick=()=>tab(1);$('b1').onclick=()=>sub(0);$('b2').onclick=()=>sub(1);
 $('gear').onclick=()=>{$('tk').value=tok();$('st').classList.remove('hide')};$('sc').onclick=()=>$('st').classList.add('hide');
 $('ss').onclick=()=>{try{localStorage.setItem('tk',$('tk').value.trim())}catch(e){}$('st').classList.add('hide');msg('Token disimpan di HP ini');refresh()};
 const refresh=()=>load().then(d=>{D=d;render()}).catch(()=>msg('Gagal memuat data'));
