@@ -90,9 +90,9 @@ const g=PGOF(D.e),off=D.off||{'Putro Neng':-604,'Buloh':403},rst=D.rst||'2026-12
 const V=[RV(g,'Putro Neng')+(off['Putro Neng']||0),RV(g,'Buloh')+(off['Buloh']||0),RO(g)+(off.Lainnya||0)];KV=V;$('sisa').textContent=f(V[0]+V[1]+V[2]);$('sisarp').textContent='Rp '+f((V[0]+V[1]+V[2])*H);
 $('pgl').innerHTML=[['1. Putro Neng',V[0]],['2. Buloh',V[1]],['3. Lainnya',V[2]]].map(([l,v])=>`<div class="pl"><span>${l}</span><b>${f(v)} karung</b></div>`).join('');
 const bays=D.e.filter(x=>x.k=='bayar'&&x.rp>0).sort((a,b)=>(a.d||'').localeCompare(b.d||'')),lb=bays[bays.length-1];LB=lb||null;
-const paid=D.e.filter(x=>x.k=='bayar'&&(x.d||'')>=rst).reduce((a,x)=>a+x.n,0),bb=V[0]+V[1]+V[2]-paid;
+const paid=D.e.filter(x=>x.k=='bayar'&&(x.d||'')>=rst).reduce((a,x)=>a+x.n,0),AS=D.e.filter(x=>x.k=='ambil'&&(x.d||'')>=rst).reduce((a,x)=>a+x.n,0),bb=Math.round((V[0]+V[1]+V[2]+AS-paid)*100)/100;
 $('lb').innerHTML=lb?`<div class="l">Pembayaran terakhir</div><div class="v">Rp ${f(lb.rp)}</div><div class="s">${dt(lb.d)} · ${f(lb.n)} karung</div><div class="s" style="color:var(--pri)">Ketuk untuk invoice</div>`:'<div class="l">Pembayaran terakhir</div><div class="v">-</div>';
-$('bb').innerHTML=`<div class="l">${bb<0?'Lebih bayar':'Sisa belum bayar'}</div><div class="v ${bb>0?'bad':'ok'}">${f(Math.abs(bb))} karung</div><div class="s">Rp ${f(Math.abs(bb)*H)}</div>`
+$('bb').innerHTML=`<div class="l">${bb>0?'Kurang bayar':bb<0?'Lebih bayar':'Lunas'}</div><div class="v ${bb>0?'bad':'ok'}">${f(Math.abs(bb))} karung</div><div class="s">Rp ${f(Math.abs(bb)*H)}</div>`
 let r=0,h='',hd='<table><thead><tr><th>Tanggal</th><th class="t">Jenis</th><th class="t">Panglong</th><th>Karung</th><th>Rp</th><th>Sisa</th><th></th></tr></thead><tbody>';
 sorted(['titip','ambil','bayar']).forEach(({x,i})=>{if(x.k=='titip')r+=x.n;if(x.k=='ambil')r-=x.n;h=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc(x.p||'')}</td><td>${f(x.n)}</td><td>${x.rp?f(x.rp):''}</td><td>${f(r)}</td><td>${x.k=='bayar'&&x.rp>0?`<button class="iv" data-i="${i}">🧾</button>`:''}<button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`+h});
 $('t1').innerHTML=hd+h+'</tbody></table>';
