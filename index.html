@@ -53,7 +53,7 @@ label{font-size:12px;color:var(--mut)}input,select{width:100%;padding:10px;borde
 </section>
 <section id="data" class="hide">
 <div class="seg"><button id="b1" class="on">Panglong</button><button id="b2">Gudang</button></div>
-<div class="tw" id="t1" data-dyn></div><div class="tw hide" id="t2" data-dyn></div></section>
+<div id="cap" style="font-size:12px;color:var(--mut);margin-bottom:6px">Sisa = karung yang sudah dibayar tetapi belum diambil.</div><div class="tw" id="t1" data-dyn></div><div class="tw hide" id="t2" data-dyn></div></section>
 </main>
 <button class="fab" id="fab" aria-label="Tambah">+</button>
 <div id="fm" class="sheet hide"><form id="f">
@@ -109,7 +109,7 @@ $('gm').textContent=f(gm+AS);$('gs').textContent=f(gm+AS-gp);$('gnote').textCont
 $('lb').innerHTML=lb?`<div class="l">Pembayaran terakhir</div><div class="v">Rp ${f(lb.rp)}</div><div class="s">${dt(lb.d)} · ${f(lb.n)} karung</div><div class="s" style="color:var(--pri)">Ketuk untuk invoice</div>`:'<div class="l">Pembayaran terakhir</div><div class="v">-</div>';
 $('bb').innerHTML=`<div class="l">${bb>0?'Kurang bayar':bb<0?'Lebih bayar':'Lunas'}</div><div class="v ${bb>0?'bad':'ok'}">${f(Math.abs(bb))} karung</div><div class="s">Rp ${f(Math.abs(bb)*H)}</div>`
 let r=0,h='',hd='<table><thead><tr><th>Tanggal</th><th class="t">Jenis</th><th class="t">Panglong</th><th>Karung</th><th>Rp</th><th>Sisa</th><th></th></tr></thead><tbody>';
-sorted(['titip','ambil','bayar']).forEach(({x,i})=>{if(x.k=='titip')r+=x.n;if(x.k=='ambil')r-=x.n;h=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc(x.p||'')}</td><td>${f(x.n)}</td><td>${x.rp?f(x.rp):''}</td><td>${f(r)}</td><td>${x.k=='bayar'&&x.rp>0?`<button class="iv" data-i="${i}">🧾</button>`:''}${x.foto?`<button class="ph" data-i="${i}">📷</button>`:''}<button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`+h});
+sorted(['titip','ambil','bayar']).forEach(({x,i})=>{if(x.k=='bayar')r+=x.n;if(x.k=='ambil')r-=x.n;h=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc(x.p||'')}</td><td>${f(x.n)}</td><td>${x.rp?f(x.rp):''}</td><td>${f(r)}</td><td>${x.k=='bayar'&&x.rp>0?`<button class="iv" data-i="${i}">🧾</button>`:''}${x.foto?`<button class="ph" data-i="${i}">📷</button>`:''}<button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`+h});
 $('t1').innerHTML=hd+h+'</tbody></table>';
 r=0;h='';hd='<table><thead><tr><th>Tanggal</th><th class="t">Jenis</th><th class="t">Kandang/Ket.</th><th>Jumlah</th><th>Sisa</th><th></th></tr></thead><tbody>';
 sorted(['masuk','pakai']).forEach(({x,i})=>{r+=x.k=='masuk'?x.n:-x.n;h=`<tr><td class="t">${dt(x.d)}</td><td class="t">${NM[x.k]}</td><td class="t">${esc([x.kd,x.t].filter(Boolean).join(' · '))}</td><td>${f(x.n)}</td><td>${f(r)}</td><td><button class="ed" data-i="${i}">✏️</button><button class="x" data-i="${i}">✕</button></td></tr>`+h});
@@ -143,7 +143,7 @@ function toB64(fl){return new Promise((ok,no)=>{const im=new Image(),u=URL.creat
 async function upFoto(fl){const p='foto/bayar-'+Date.now()+'.jpg',c=await toB64(fl),r=await fetch(APIB+p,{method:'PUT',headers:hd(),body:JSON.stringify({message:'foto bukti bayar',content:c})});if(!r.ok)throw new Error('kode '+r.status);return p}
 async function showFoto(p){$('phi').src='';$('pho').classList.remove('hide');try{if(tok()){const r=await fetch(APIB+p,{headers:{...hd(),Accept:'application/vnd.github.raw+json'}});if(r.ok){$('phi').src=URL.createObjectURL(await r.blob());return}}}catch(e){}$('phi').src=p+'?'+Date.now()}
 function tab(i){$('beranda').classList.toggle('hide',i);$('data').classList.toggle('hide',!i);$('n1').classList.toggle('on',!i);$('n2').classList.toggle('on',!!i)}
-function sub(i){$('t1').classList.toggle('hide',i);$('t2').classList.toggle('hide',!i);$('b1').classList.toggle('on',!i);$('b2').classList.toggle('on',!!i)}
+function sub(i){$('cap').classList.toggle('hide',!!i);$('t1').classList.toggle('hide',i);$('t2').classList.toggle('hide',!i);$('b1').classList.toggle('on',!i);$('b2').classList.toggle('on',!!i)}
 $('n1').onclick=()=>tab(0);$('n2').onclick=()=>tab(1);$('b1').onclick=()=>sub(0);$('b2').onclick=()=>sub(1);
 $('gear').onclick=()=>{$('tk').value=tok();$('st').classList.remove('hide')};$('sc').onclick=()=>$('st').classList.add('hide');
 $('ss').onclick=()=>{try{localStorage.setItem('tk',$('tk').value.trim())}catch(e){}$('st').classList.add('hide');msg('Token disimpan di HP ini');refresh()};
